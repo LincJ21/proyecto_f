@@ -1,0 +1,103 @@
+import { useEffect, useState } from 'react'
+import { CIUDADES, VUELOS, nombreCiudad } from './data/vuelos'
+import Header from './components/Header'
+import SelectorRuta from './components/SelectorRuta'
+import ListaVuelos from './components/ListaVuelos'
+import FormularioReserva from './components/FormularioReserva'
+import MisReservas from './components/MisReservas'
+import Footer from './components/Footer'
+import './App.css'
+
+const STORAGE_KEY = 'select-ciudades-reservas'
+
+function cargarReservas() {
+  try {
+    const guardado = localStorage.getItem(STORAGE_KEY)
+    return guardado ? JSON.parse(guardado) : []
+  } catch {
+    return []
+  }
+}
+
+function App() {
+  const [origen, setOrigen] = useState('')
+  const [destino, setDestino] = useState('')
+  const [orden, setOrden] = useState('precio-asc')
+  const [vueloSeleccionado, setVueloSeleccionado] = useState(null)
+  const [reservas, setReservas] = useState(cargarReservas)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas))
+  }, [reservas])
+
+  const rutaValida = origen !== '' && destino !== '' && origen !== destino
+
+  const vuelosDeRuta = rutaValida
+    ? VUELOS.filter((v) => v.origen === origen && v.destino === destino)
+    : []
+
+  function manejarCambioOrigen(nuevoOrigen) {
+    setOrigen(nuevoOrigen)
+    if (nuevoOrigen === destino) {
+      setDestino('')
+    }
+    setVueloSeleccionado(null)
+  }
+
+  function manejarCambioDestino(nuevoDestino) {
+    setDestino(nuevoDestino)
+    setVueloSeleccionado(null)
+  }
+
+  function agregarReserva(nuevaReserva) {
+    setReservas((prev) => [...prev, nuevaReserva])
+    setVueloSeleccionado(null)
+  }
+
+  function eliminarReserva(id) {
+    setReservas((prev) => prev.filter((r) => r.id !== id))
+  }
+
+  return (
+    <div className="app-layout">
+      <Header />
+
+      <main className="app-main">
+        <SelectorRuta
+          origen={origen}
+          destino={destino}
+          ciudades={CIUDADES}
+          onCambiarOrigen={manejarCambioOrigen}
+          onCambiarDestino={manejarCambioDestino}
+        />
+
+        {rutaValida && (
+          <ListaVuelos
+            vuelos={vuelosDeRuta}
+            nombreOrigen={nombreCiudad(origen)}
+            nombreDestino={nombreCiudad(destino)}
+            vueloSeleccionado={vueloSeleccionado}
+            onSeleccionarVuelo={setVueloSeleccionado}
+            orden={orden}
+            onCambiarOrden={setOrden}
+          />
+        )}
+
+        {vueloSeleccionado && (
+          <FormularioReserva
+            key={vueloSeleccionado.id}
+            vuelo={vueloSeleccionado}
+            onReservar={agregarReserva}
+            onCancelar={() => setVueloSeleccionado(null)}
+          />
+        )}
+
+        <MisReservas reservas={reservas} onEliminar={eliminarReserva} />
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+
+export default App
