@@ -1,3 +1,13 @@
+/**
+ * Selector desplegable reutilizable para elegir una ciudad (origen o destino).
+ * @param {object} props
+ * @param {string} props.etiqueta - Texto visible de la etiqueta del campo.
+ * @param {string} props.valor - Código de la ciudad actualmente seleccionada.
+ * @param {Array<{codigo: string, nombre: string}>} props.opciones - Lista de ciudades disponibles.
+ * @param {string} props.placeholder - Texto de la opción inicial vacía.
+ * @param {boolean} [props.deshabilitado=false] - Deshabilita el selector cuando es true.
+ * @param {(codigo: string) => void} props.onChange - Callback al cambiar la selección.
+ */
 function SelectCiudad({
   etiqueta,
   valor,

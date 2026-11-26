@@ -1,3 +1,4 @@
+/** Encabezado principal de la aplicación con el título y subtítulo. */
 function Header() {
   return (
     <header className="app-header">

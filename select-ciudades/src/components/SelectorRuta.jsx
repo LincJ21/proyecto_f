@@ -1,6 +1,15 @@
 import SelectCiudad from './SelectCiudad'
 import { nombreCiudad } from '../data/vuelos'
 
+/**
+ * Panel para seleccionar la ruta (origen y destino) evitando que ambas ciudades coincidan.
+ * @param {object} props
+ * @param {string} props.origen - Código de la ciudad de origen.
+ * @param {string} props.destino - Código de la ciudad de destino.
+ * @param {Array<{codigo: string, nombre: string}>} props.ciudades - Catálogo completo de ciudades.
+ * @param {(codigo: string) => void} props.onCambiarOrigen - Callback al cambiar el origen.
+ * @param {(codigo: string) => void} props.onCambiarDestino - Callback al cambiar el destino.
+ */
 function SelectorRuta({
   origen,
   destino,

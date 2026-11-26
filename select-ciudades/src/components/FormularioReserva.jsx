@@ -1,15 +1,25 @@
 import { useState } from 'react'
 import { CLASES, formatearPesos, nombreCiudad } from '../data/vuelos'
 
+/**
+ * Formulario para completar los datos de una reserva a partir de un vuelo seleccionado.
+ * Calcula el total dinámicamente como estado derivado de precio, pasajeros y clase.
+ * @param {object} props
+ * @param {object} props.vuelo - Vuelo seleccionado sobre el que se realiza la reserva.
+ * @param {(reserva: object) => void} props.onReservar - Callback al confirmar la reserva.
+ * @param {() => void} props.onCancelar - Callback para cerrar el formulario.
+ */
 function FormularioReserva({ vuelo, onReservar, onCancelar }) {
   const [nombre, setNombre] = useState('')
   const [pasajeros, setPasajeros] = useState(1)
   const [claseId, setClaseId] = useState('economica')
 
+  // Estado derivado: se calcula en cada render para evitar desincronización.
   const claseSeleccionada = CLASES.find((c) => c.id === claseId) ?? CLASES[0]
   const total = Math.round(vuelo.precio * pasajeros * claseSeleccionada.factor)
   const nombreValido = nombre.trim() !== ''
 
+  /** Valida el formulario, construye la reserva y notifica al componente padre. */
   function manejarSubmit(e) {
     e.preventDefault()
     if (!nombreValido) return

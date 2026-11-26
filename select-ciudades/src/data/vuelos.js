@@ -1,3 +1,4 @@
+/** Catálogo de ciudades disponibles con su código IATA y nombre legible. */
 export const CIUDADES = [
   { codigo: 'CTG', nombre: 'Cartagena' },
   { codigo: 'BOG', nombre: 'Bogotá' },
@@ -8,12 +9,14 @@ export const CIUDADES = [
   { codigo: 'PEG', nombre: 'Pereira' },
 ]
 
+/** Clases de cabina disponibles y su multiplicador sobre el precio base del vuelo. */
 export const CLASES = [
   { id: 'economica', nombre: 'Económica', factor: 1 },
   { id: 'ejecutiva', nombre: 'Ejecutiva', factor: 1.6 },
   { id: 'primera', nombre: 'Primera', factor: 2.4 },
 ]
 
+/** Catálogo estático de vuelos nacionales con horario y tarifa base en COP. */
 export const VUELOS = [
   // Medellín -> Bogotá (1 vuelo exacto para verificación del checklist: 260.000)
   {
@@ -180,10 +183,20 @@ export const VUELOS = [
   },
 ]
 
+/**
+ * Obtiene el nombre legible de una ciudad a partir de su código IATA.
+ * @param {string} codigo - Código de la ciudad (ej. 'BOG').
+ * @returns {string} Nombre de la ciudad o el mismo código si no existe.
+ */
 export function nombreCiudad(codigo) {
   return CIUDADES.find((c) => c.codigo === codigo)?.nombre ?? codigo
 }
 
+/**
+ * Formatea un valor numérico como moneda colombiana (COP) sin decimales.
+ * @param {number} valor - Monto en pesos colombianos.
+ * @returns {string} Cadena formateada (ej. "$ 260.000").
+ */
 export function formatearPesos(valor) {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',

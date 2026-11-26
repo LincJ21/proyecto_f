@@ -1,5 +1,11 @@
 import { formatearPesos } from '../data/vuelos'
 
+/**
+ * Lista las reservas confirmadas del usuario y permite eliminarlas individualmente.
+ * @param {object} props
+ * @param {Array<object>} props.reservas - Arreglo de reservas almacenadas.
+ * @param {(id: string) => void} props.onEliminar - Callback para eliminar una reserva por su id.
+ */
 function MisReservas({ reservas, onEliminar }) {
   return (
     <section className="panel mis-reservas">

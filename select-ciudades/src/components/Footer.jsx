@@ -1,3 +1,4 @@
+/** Pie de página informativo del proyecto. */
 function Footer() {
   return (
     <footer className="app-footer">

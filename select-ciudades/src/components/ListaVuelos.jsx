@@ -1,5 +1,12 @@
 import TarjetaVuelo from './TarjetaVuelo'
 
+/**
+ * Devuelve una copia ordenada del arreglo de vuelos según el criterio elegido,
+ * sin mutar el arreglo original.
+ * @param {Array<object>} vuelos - Lista de vuelos de la ruta.
+ * @param {string} orden - Criterio ('precio-asc' | 'precio-desc' | 'hora' | 'avion').
+ * @returns {Array<object>} Nuevo arreglo ordenado.
+ */
 function ordenarVuelos(vuelos, orden) {
   const copia = [...vuelos]
 
@@ -17,6 +24,17 @@ function ordenarVuelos(vuelos, orden) {
   }
 }
 
+/**
+ * Muestra los vuelos disponibles para la ruta seleccionada junto con el control de ordenamiento.
+ * @param {object} props
+ * @param {Array<object>} props.vuelos - Vuelos filtrados para la ruta actual.
+ * @param {string} props.nombreOrigen - Nombre legible de la ciudad de origen.
+ * @param {string} props.nombreDestino - Nombre legible de la ciudad de destino.
+ * @param {object|null} props.vueloSeleccionado - Vuelo activo o null si no hay selección.
+ * @param {(vuelo: object) => void} props.onSeleccionarVuelo - Callback al elegir un vuelo.
+ * @param {string} props.orden - Criterio de ordenamiento actual.
+ * @param {(nuevoOrden: string) => void} props.onCambiarOrden - Callback al cambiar el orden.
+ */
 function ListaVuelos({
   vuelos,
   nombreOrigen,
