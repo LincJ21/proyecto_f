@@ -1,12 +1,37 @@
-# AeroRutas Colombia
+# AeroCol — Reserva tu vuelo
 
-Aplicación web construida con **React + Vite** que permite buscar rutas aéreas colombianas, comparar vuelos disponibles, hacer una reserva con cálculo de precio en tiempo real y administrar las reservas con persistencia entre recargas.
+## Proyecto Final
+
+Aplicación web construida con **React + Vite** para buscar vuelos nacionales, seleccionar una ruta, reservar con cálculo de precio en tiempo real y consultar o eliminar las reservas.
+
+### Respuestas de las funcionalidades
+
+#### F1 — Formulario de reserva
+
+1. `nombre`, `pasajeros` y `claseId` viven dentro de `FormularioReserva`, porque son datos temporales del formulario que no necesita ningún componente hermano.
+2. El total no es un estado: se calcula en cada render con `precio × pasajeros × factor`, evitando una segunda fuente de verdad que pudiera desactualizarse.
+3. Se agregó la prop `onSeleccionar` a `TarjetaVuelo`. Esta función permite avisar a `App` qué vuelo fue seleccionado; `App` muestra el formulario y comparte el vuelo seleccionado mediante props.
+
+#### F2 — Mis reservas
+
+1. Las reservas no se modifican con `push`: se utilizan operaciones inmutables como `[...prev, nuevaReserva]` y `filter`, conservando el arreglo anterior y evitando efectos secundarios.
+2. Sin `localStorage`, las reservas desaparecen al recargar. Con `localStorage`, se cargan mediante una función inicializadora y se vuelven a guardar al cambiar el arreglo.
+3. La lógica se conserva en `App`: carga y persiste las reservas porque ese componente comparte el estado con `FormularioReserva` y `MisReservas`.
+
+#### F3 — Catálogo inteligente
+
+1. El catálogo usa `[...vuelos].sort(...)`, así que `.sort()` modifica una copia y no altera el arreglo original recibido.
+2. El estado `orden` vive en `App`, junto al origen y el destino. Al cambiar de ruta se conserva el criterio elegido y `ListaVuelos` vuelve a calcular el arreglo ordenado.
+3. Al hacer clic, `TarjetaVuelo` ejecuta `onSeleccionar(vuelo)`. `ListaVuelos` recibe esa función desde `App` y se usa el dato para seleccionar la tarjeta y abrir el detalle.
 
 ---
 
 ## Cómo correr la app
 
 ```bash
+# Entra a la carpeta de la aplicación
+cd select-ciudades
+
 # Instala las dependencias (solo la primera vez)
 npm install
 
@@ -208,23 +233,25 @@ useEffect(() => {
 ## Estructura del proyecto
 
 ```
-select-ciudades/
-├── docs/
-│   └── analisis-proyecto-final.md   # Fase 1: análisis y árbol de componentes
-├── src/
-│   ├── data/
-│   │   └── vuelos.js                # CIUDADES, CLASES, VUELOS, helpers
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── Footer.jsx
-│   │   ├── SelectCiudad.jsx
-│   │   ├── SelectorRuta.jsx
-│   │   ├── TarjetaVuelo.jsx
-│   │   ├── ListaVuelos.jsx
-│   │   ├── FormularioReserva.jsx
-│   │   └── MisReservas.jsx
-│   ├── App.jsx
-│   ├── App.css
-│   └── main.jsx
+proyecto_f/
+├── select-ciudades/
+│   ├── docs/
+│   │   └── analisis-proyecto-final.md   # Fase 1: análisis y árbol de componentes
+│   ├── src/
+│   │   ├── data/
+│   │   │   └── vuelos.js                # CIUDADES, CLASES, VUELOS, helpers
+│   │   ├── components/
+│   │   │   ├── Header.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── SelectCiudad.jsx
+│   │   │   ├── SelectorRuta.jsx
+│   │   │   ├── TarjetaVuelo.jsx
+│   │   │   ├── ListaVuelos.jsx
+│   │   │   ├── FormularioReserva.jsx
+│   │   │   └── MisReservas.jsx
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   └── package.json
 └── README.md
 ```
